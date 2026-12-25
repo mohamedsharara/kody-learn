@@ -182,7 +182,7 @@ footer a{font-weight:800}
 
 <footer>
   <div class="wrap">
-    <p>الدليل الكامل ٥٧ صفحة: <a href="sharara-platform-guide.pdf" target="_blank" rel="noopener">افتح الـPDF</a> · <a href="https://mohamedsharara.github.io/kody-hub/">كودي: كل الشغل والروابط</a></p>
+    <p>الدليل الكامل ٥٧ صفحة: <a href="guide.pdf" target="_blank" rel="noopener">افتح الـPDF</a> · <a href="https://mohamedsharara.github.io/kody-hub/">كودي: كل الشغل والروابط</a></p>
     <p>تقدمك محفوظ على الجهاز ده بس. لو مسحت بيانات المتصفح، التقدم بيروح.</p>
   </div>
 </footer>
@@ -195,7 +195,7 @@ footer a{font-weight:800}
 
 <script>
 const DATA = {
-  pdf: "sharara-platform-guide.pdf",
+  pdf: "guide.pdf",
   parts: [
   { id:"p1", label:"الجزء الأول", title:"الأساسيات", from:1, to:4, pdf:4,
     quiz:[
@@ -230,7 +230,7 @@ const DATA = {
     { n:3, title:"تجهيز جهازك", pdf:6, min:25,
       goal:"تنزّل Node.js، تعمل مجلد المشروع، وتنزّل المكتبتين اللي هنشتغل بيهم، ويبقى عندك package.json فيه أوامر التشغيل.",
       steps:["نزّل Node.js نسخة LTS من nodejs.org، وبعد التثبيت اكتب في الطرفية: node -v و npm -v. أول رقم لازم يبدأ بـ 22 أو أعلى.",
-             "اعمل المجلد: mkdir sharara-starter ثم cd sharara-starter ثم npm init -y.",
+             "اعمل المجلد: mkdir edu-platform ثم cd edu-platform ثم npm init -y.",
              "نزّل المكتبتين: npm install express ejs.",
              "اتأكد إن package.json فيه scripts: start بيشغّل node server.js، و seed بيشغّل node seed.js."],
       tasks:["نزّلت Node.js و node -v بيرجع 22 أو أعلى","عملت مجلد المشروع ودخلته","شغّلت npm install express ejs وظهر مجلد node_modules","ضفت scripts بتاعة start و seed في package.json"],
