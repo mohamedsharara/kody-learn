@@ -53,6 +53,13 @@ a{color:var(--blue);text-decoration:none}
 .next .t{font-size:15.5px;font-weight:900;color:var(--navy);margin-top:2px}
 .next .m{font-size:12.5px;color:var(--muted)}
 .next .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.note{background:linear-gradient(160deg,#fffaf0,#fff);border:1.5px solid #f3dfa8;border-inline-start:5px solid var(--gold);border-radius:var(--r);padding:12px 14px;margin:14px 0 6px;box-shadow:var(--sh)}
+.note .nh{font-size:14px;font-weight:900;color:#7a5a00;margin:0 0 6px}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding-inline-start:16px;font-size:13.5px;line-height:1.7;margin:4px 0;color:#3a3320}
+.note li::before{content:"\2022";position:absolute;inset-inline-start:2px;color:var(--gold);font-weight:900}
+.note b{color:#5b4300}
+.dropbox .mini{font-size:11.5px;color:#7d8aa0;margin:7px 0 0;line-height:1.6}
 .part{margin:20px 0 4px;scroll-margin-top:96px}
 .part-head{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--sh);cursor:pointer;width:100%;text-align:start;font:inherit;color:inherit}
 .part-head .num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,var(--navy),#10437f);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
@@ -176,6 +183,13 @@ footer a{font-weight:800}
       <button class="btn sm" id="goNext" type="button">افتح الفصل</button>
       <a class="btn ghost sm" id="pdfNext" href="#" target="_blank" rel="noopener">صفحة الـPDF</a>
     </div>
+  </div>
+  <div class="note" id="noteCard">
+    <p class="nh">📌 حاجتين مهمين قبل ما تبدأ</p>
+    <ul>
+      <li><b>تقدمك محفوظ على الجهاز ده بس.</b> لو مسحت بيانات المتصفح، أو فتحت الصفحة من موبايل تاني، التقدم بيروح ومحتاج تبدأ من الأول.</li>
+      <li><b>الفحص بيقرأ الملفات النصية بس</b> زي js و ejs و json و sql و md. الصور وقاعدة البيانات بيتأكد من اسمها بس، مش من اللي جواها.</li>
+    </ul>
   </div>
   <div id="parts"></div>
 </main>
@@ -672,6 +686,7 @@ function chEl(c){
   var inDir=document.createElement("input"); inDir.type="file"; inDir.multiple=true;
   inDir.setAttribute("webkitdirectory",""); inDir.setAttribute("directory","");
   box.appendChild(inFiles); box.appendChild(inDir);
+  box.appendChild(el("p","mini","الفحص بيقرأ الملفات النصية بس. الصور وقاعدة البيانات بيتأكد من اسمها."));
   var res=el("div","res");
   var prev=S.checks[c.n];
   if(prev){ res.appendChild(resultBox(prev.ok,prev.missing||[],prev.count||0,c)); }
