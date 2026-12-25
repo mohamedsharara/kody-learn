@@ -145,7 +145,7 @@ footer a{font-weight:800}
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b id="sPct">0%</b><span>خلصت</span></div>
-      <div class="stat"><b id="sCh">0 / 26</b><span>فصل مكتمل</span></div>
+      <div class="stat"><b id="sCh">0 من 26</b><span>فصل مكتمل</span></div>
       <div class="stat"><b id="sStreak">0</b><span>يوم متواصل</span></div>
     </div>
   </div>
@@ -642,7 +642,8 @@ function chEl(c){
   card.appendChild(el("h4","sec","تاسكات تأشّر عليها"));
   var ul=el("ul","tasks");
   c.tasks.forEach(function(txt,i){
-    var li=el("li"+(S.tasks[c.n+":"+i]?" on":""));
+    var li=el("li");
+    if(S.tasks[c.n+":"+i]) li.className="on";
     var inp=document.createElement("input");
     inp.type="checkbox"; inp.checked=!!S.tasks[c.n+":"+i];
     inp.setAttribute("aria-label",txt);
@@ -704,7 +705,7 @@ function chEl(c){
 function resultBox(ok,fails,count,c){
   var d=el("div","box "+(ok?"ok":"no"));
   if(ok){
-    d.innerHTML="<b>تمام، كل حاجة موجودة.</b> "+count+" ملف اتقرأوا، والفحص طابق اللي الفصل بيطلبه.";
+    d.innerHTML="<b>تمام، كل حاجة موجودة.</b> "+(count===1?"ملف واحد اتقرأ":count+" ملفات اتقرأوا")+"، والفحص طابق اللي الفصل بيطلبه.";
   }else{
     d.innerHTML="<b>ناقص:</b>";
     var ul=el("ul");
@@ -825,7 +826,7 @@ function render(){
 function paint(){
   var k=counts(), P=pct(), doneCh=ALL.filter(chDone).length, st=streak();
   $("#sPct").textContent=P+"%";
-  $("#sCh").textContent=doneCh+" / "+ALL.length;
+  $("#sCh").textContent=doneCh+" من "+ALL.length;
   $("#sStreak").textContent=st;
   $("#bar").style.width=P+"%";
   $("#pctTxt").textContent=P+"%";
