@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابِن منصة تعليمية من الصفر | تعلّم خطوة بخطوة</title>
+<meta name="description" content="صفحة تعلّم تفاعلية: 9 أجزاء و26 فصل من دليل بناء منصة تعليمية. كل فصل فيه هدف وخطوات وتاسكات، وخانة ترفع فيها شغلك فتتفحص وتقولك الناقص، وامتحان قصير آخر كل جزء، وتقدمك محفوظ.">
+<meta name="theme-color" content="#0c2c60">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0c2c60; --navy2:#0a2350; --blue:#1273d4; --gold:#f0b429; --green:#0f7a5a;
+  --bg:#f4f7fc; --card:#fff; --ink:#12203a; --muted:#5d6d88; --line:#e2e9f3;
+  --r:16px; --sh:0 1px 2px rgba(12,44,96,.06), 0 8px 24px rgba(12,44,96,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.hero{background:linear-gradient(160deg,var(--navy2) 0%,var(--navy) 55%,#10437f 100%);color:#fff;padding:16px 0 18px;border-radius:0 0 24px 24px}
+.hero-in{display:flex;gap:12px;align-items:center}
+.logo{width:62px;height:62px;border-radius:16px;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+.hero h1{margin:0;font-size:clamp(17px,4.6vw,23px);font-weight:900;line-height:1.35}
+.brand{display:block;font-size:11.5px;font-weight:700;color:#bcd6f7;margin-top:2px}
+.hero p.sub{margin:8px 0 0;font-size:12.5px;color:#cfe0f8;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:900;line-height:1.2}
+.stat span{font-size:10.5px;color:#cfe0f8;font-weight:700}
+.sticky{position:sticky;top:0;z-index:30;background:rgba(244,247,252,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
+.bar{height:9px;background:#e4ebf6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;transition:width .35s ease}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-row .pct{font-size:12.5px;font-weight:900;color:var(--navy);white-space:nowrap;min-width:56px}
+.bar-wrap{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:var(--navy);color:#fff;min-height:42px}
+.btn.gold{background:linear-gradient(180deg,#f7c948,var(--gold));color:#3a2a00}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:12.5px;min-height:36px;border-radius:10px}
+.btn:active{transform:translateY(1px)}
+.toolbar{display:flex;gap:8px;margin-top:8px}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:10px 36px 10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,115,212,.12)}
+.search .ico{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:#8b9bb6;font-size:14px;pointer-events:none}
+.next{margin:14px 0 4px;background:linear-gradient(160deg,#fff,#f7fbff);border:1.5px solid #cfe0f5;border-radius:var(--r);padding:13px 14px;box-shadow:var(--sh)}
+.next .lbl{font-size:11.5px;font-weight:900;color:var(--green);letter-spacing:.2px}
+.next .t{font-size:15.5px;font-weight:900;color:var(--navy);margin-top:2px}
+.next .m{font-size:12.5px;color:var(--muted)}
+.next .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.part{margin:20px 0 4px;scroll-margin-top:96px}
+.part-head{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--sh);cursor:pointer;width:100%;text-align:start;font:inherit;color:inherit}
+.part-head .num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,var(--navy),#10437f);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.part-head .tt{flex:1;min-width:0}
+.part-head .tt b{display:block;font-size:15.5px;font-weight:900;color:var(--navy);line-height:1.35}
+.part-head .tt span{font-size:11.5px;color:var(--muted)}
+.part-head .chev{color:var(--muted);font-size:13px;transition:transform .2s}
+.part[data-open="0"] .chev{transform:rotate(-90deg)}
+.part-body{padding-top:6px}
+.part[data-open="0"] .part-body{display:none}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 13px 11px;margin:10px 0;box-shadow:var(--sh);scroll-margin-top:100px}
+.ch.done{border-color:#b9e2d1;background:linear-gradient(180deg,#fff,#f4fcf8)}
+.ch-head{display:flex;align-items:flex-start;gap:9px}
+.ch-num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#eaf1fb;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:13.5px;border:1px solid #d8e5f6}
+.ch.done .ch-num{background:#e3f7ee;color:var(--green);border-color:#bfe3d3}
+.ch-title{flex:1;min-width:0}
+.ch-title h3{margin:0;font-size:15.5px;font-weight:900;line-height:1.4;color:var(--ink)}
+.ch-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted);font-weight:700}
+.ch-meta a{font-weight:700}
+.ch-meta .dot{opacity:.5}
+.goal{background:#eef5ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:9px 11px;font-size:14px;margin:10px 0 0}
+.goal b{color:var(--navy)}
+h4.sec{margin:12px 0 4px;font-size:12.5px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:6px}
+h4.sec::before{content:"";width:4px;height:14px;border-radius:3px;background:linear-gradient(var(--blue),var(--green))}
+ol.steps{margin:2px 0 0;padding-inline-start:20px;font-size:14px}
+ol.steps li{margin:3px 0}
+ul.tasks{list-style:none;margin:2px 0 0;padding:0}
+ul.tasks li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ul.tasks li:last-child{border-bottom:0}
+ul.tasks input{width:20px;height:20px;accent-color:var(--green);flex:0 0 auto;margin:3px 0 0}
+ul.tasks li.on span{color:var(--muted);text-decoration:line-through}
+.dropbox{margin-top:6px;border:2px dashed #c9d8ec;border-radius:12px;padding:11px;background:#fbfdff;text-align:center}
+.dropbox.hot{border-color:var(--blue);background:#eef5ff}
+.dropbox p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.dropbox .pick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dropbox input[type=file]{display:none}
+.res{margin-top:9px;text-align:start;font-size:13px}
+.res .box{border-radius:10px;padding:9px 11px}
+.res .ok{background:#e9f8f0;border:1px solid #bfe3d3;color:#0b5c43}
+.res .no{background:#fdecea;border:1px solid #f5c2bd;color:#8c1d16}
+.res ul{margin:6px 0 0;padding-inline-start:18px}
+.res li{margin:2px 0}
+.res .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;background:#eef3fa;color:var(--navy);border:1px solid var(--line)}
+.chip.g{background:#e3f7ee;color:#0b5c43;border-color:#bfe3d3}
+.chip.y{background:#fff6e0;color:#7a5a00;border-color:#f3dfa8}
+.quiz{background:linear-gradient(160deg,var(--navy2),#10437f);color:#eaf3ff;border-radius:18px;padding:15px;margin:14px 0 18px;box-shadow:var(--sh)}
+.quiz h3{margin:0 0 2px;font-size:15.5px;font-weight:900}
+.quiz p.qsub{margin:0 0 8px;font-size:12px;color:#bcd6f7}
+.q{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;margin:9px 0}
+.q .qt{font-size:14px;font-weight:800;margin:0 0 5px}
+.q label{display:block;padding:6px 9px;border-radius:9px;font-size:13.5px;cursor:pointer;border:1px solid transparent}
+.q label:hover{background:rgba(255,255,255,.06)}
+.q label.ok{background:rgba(46,204,113,.2);border-color:#2ecc71}
+.q label.bad{background:rgba(231,76,60,.2);border-color:#e74c3c}
+.q input{margin-inline-end:7px;accent-color:var(--gold)}
+.quiz .qres{font-size:13.5px;font-weight:800;margin-top:8px}
+.quiz .qres.g{color:#7ef0b8}
+.quiz .qres.r{color:#ffb3aa}
+footer{margin:26px 0 90px;padding:16px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+footer a{font-weight:800}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;cursor:pointer;border-radius:10px}
+.bnav button .i{font-size:17px;line-height:1}
+.bnav button.on{color:var(--navy);background:#eef3fa}
+.hidden{display:none !important}
+@media(min-width:760px){
+  .hero{padding:22px 0 24px}
+  .logo{width:76px;height:76px}
+  .ch{padding:16px}
+  .ch-title h3{font-size:16.5px}
+  .bnav{display:none}
+  footer{margin-bottom:26px}
+  .stats{grid-template-columns:repeat(3,minmax(0,180px))}
+}
+@media print{.sticky,.bnav,.dropbox,.toolbar{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <img class="logo" src="logo.png" alt="شعار كودي" width="62" height="62">
+    <div style="min-width:0">
+      <h1>ابِن منصة تعليمية من الصفر
+        <span class="brand">كودي للبرمجة والتعليم والتدريب</span>
+      </h1>
+      <p class="sub">٩ أجزاء و٢٦ فصل. كل فصل: هدف، خطوات، تاسكات تأشّر عليها، ورفع لشغلك يتفحص ويقولك الناقص.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b id="sPct">0%</b><span>خلصت</span></div>
+      <div class="stat"><b id="sCh">0 / 26</b><span>فصل مكتمل</span></div>
+      <div class="stat"><b id="sStreak">0</b><span>يوم متواصل</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <div class="bar-row">
+      <div class="bar-wrap"><div class="bar"><i id="bar"></i></div></div>
+      <div class="pct" id="pctTxt">0%</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn gold sm" id="resumeBtn" type="button">كمّل من حيث وقفت</button>
+      <div class="search">
+        <input id="q" type="search" placeholder="دوّر على فصل أو كلمة…" aria-label="بحث في الفصول">
+        <span class="ico">🔍</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <div class="next" id="nextCard">
+    <div class="lbl">خطوتك الجاية</div>
+    <div class="t" id="nextT">…</div>
+    <div class="m" id="nextM"></div>
+    <div class="acts">
+      <button class="btn sm" id="goNext" type="button">افتح الفصل</button>
+      <a class="btn ghost sm" id="pdfNext" href="#" target="_blank" rel="noopener">صفحة الـPDF</a>
+    </div>
+  </div>
+  <div id="parts"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>الدليل الكامل ٥٧ صفحة: <a href="sharara-platform-guide.pdf" target="_blank" rel="noopener">افتح الـPDF</a> · <a href="https://mohamedsharara.github.io/kody-hub/">كودي: كل الشغل والروابط</a></p>
+    <p>تقدمك محفوظ على الجهاز ده بس. لو مسحت بيانات المتصفح، التقدم بيروح.</p>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="تنقل سريع">
+  <button type="button" data-go="top" class="on"><span class="i">🏠</span>البداية</button>
+  <button type="button" data-go="next"><span class="i">▶️</span>كمّل</button>
+  <button type="button" data-go="prog"><span class="i">📊</span>تقدمي</button>
+</nav>
+
+<script>
+const DATA = {
+  pdf: "sharara-platform-guide.pdf",
+  parts: [
+  { id:"p1", label:"الجزء الأول", title:"الأساسيات", from:1, to:4, pdf:4,
+    quiz:[
+      {q:"ليه بنرسم شاشات المنصة قبل ما نكتب أي كود؟", a:["عشان الكود يطلع مرتب من أول مرة، وما نتوهش بعد أسبوع","عشان الشكل يبقى حلو","مش مهم، نبدأ بالكود وخلاص"], c:0},
+      {q:"ليه اخترنا SQLite لقاعدة البيانات؟", a:["لأنها ملف واحد جوه المشروع، مش محتاجة سيرفر ولا إعدادات","لأنها أسرع قاعدة بيانات في العالم","لأنها بتشتغل على الموبايل بس"], c:0},
+      {q:"إزاي تعرف إن أول سيرفر شغال؟", a:["تفتح localhost:3000 في المتصفح وتلاقي النص اللي كتبته","تلاقي مجلد node_modules اتكبر","الطرفية تقفل لوحدها"], c:0}
+    ],
+    chapters:[
+    { n:1, title:"المنصة اللي إحنا بنبنيها", pdf:4, min:20,
+      goal:"ترسم المنصة على ورق قبل أي كود: كل شاشة، مين اللي بيدخلها، وإيه اللي بيحصل فيها. الرسمة دي هي الخريطة اللي هتمشي عليها باقي الدليل.",
+      steps:["اكتب ٨ شاشات: الرئيسية، تسجيل، دخول، لوحة طالب، حصة، امتحان، نتيجة، لوحة مدرس.",
+             "حدد لكل شاشة مين بيدخلها: زائر، طالب، مدرس.",
+             "اكتب تحت كل شاشة إيه اللي بتعرضه وإيه اللي بيحصل فيها.",
+             "صوّر الورقة أو اكتبها في ملف نصي، وارفعها تحت عشان الفحص يقولك ناقصة شاشة ولا لأ."],
+      tasks:["كتبت الـ٨ شاشات كلهم في ورقة واحدة","حددت لكل شاشة مين بيدخلها","كتبت لكل شاشة إيه اللي بيحصل فيها","رفعت الرسمة أو الملف تحت"],
+      check:{ hint:"ارفع صورة الرسمة، أو ملف نصي فيه أسماء الشاشات.",
+        rules:[{t:"any", label:"فيه ملف مرفوع (صورة أو نص)"},
+               {t:"reAny", re:"الرئيسية|لوحة|امتحان|نتيجة|تسجيل|دخول", label:"الملف بيذكر أسماء الشاشات"}] } },
+
+    { n:2, title:"اختيار التقنيات", pdf:5, min:15,
+      goal:"تختار ٤ أدوات بس: Node.js يشغّل الكود، Express يوصل الروابط بالصفحات، SQLite تحفظ البيانات، و EJS تكتب بيها الصفحات. وتعرف ليه كل واحدة موجودة.",
+      steps:["اكتب في ملف ملاحظات: كل أداة في جملة واحدة، ليه هي موجودة.",
+             "افهم إن المنصة صفحات عادية، مش تطبيق معقد في المتصفح، فأي متصفح يفتحها.",
+             "اعرف إمتى تغيّر: طلبة كتير تعني Postgres، تطبيق موبايل يعني API، فيديو محمي يعني مشغّل بيدّي روابط مؤقتة."],
+      tasks:["أعرف أشرح وظيفة كل أداة من الأربعة في جملة واحدة","فهمت إن المنصة صفحات عادية تفتح على أي متصفح","عرفت إمتى أحتاج أغيّر SQLite","كتبت الملاحظات ورفعتها"],
+      check:{ hint:"ارفع ملف نصي فيه شرح الأدوات الأربعة.",
+        rules:[{t:"reAny", re:"Express", label:"الملف فيه Express"},
+               {t:"reAny", re:"SQLite", label:"الملف فيه SQLite"},
+               {t:"reAny", re:"EJS", label:"الملف فيه EJS"},
+               {t:"reAny", re:"Node", label:"الملف فيه Node"}] } },
+
+    { n:3, title:"تجهيز جهازك", pdf:6, min:25,
+      goal:"تنزّل Node.js، تعمل مجلد المشروع، وتنزّل المكتبتين اللي هنشتغل بيهم، ويبقى عندك package.json فيه أوامر التشغيل.",
+      steps:["نزّل Node.js نسخة LTS من nodejs.org، وبعد التثبيت اكتب في الطرفية: node -v و npm -v. أول رقم لازم يبدأ بـ 22 أو أعلى.",
+             "اعمل المجلد: mkdir sharara-starter ثم cd sharara-starter ثم npm init -y.",
+             "نزّل المكتبتين: npm install express ejs.",
+             "اتأكد إن package.json فيه scripts: start بيشغّل node server.js، و seed بيشغّل node seed.js."],
+      tasks:["نزّلت Node.js و node -v بيرجع 22 أو أعلى","عملت مجلد المشروع ودخلته","شغّلت npm install express ejs وظهر مجلد node_modules","ضفت scripts بتاعة start و seed في package.json"],
+      check:{ hint:"ارفع package.json (أو مجلد المشروع كله).",
+        rules:[{t:"file", name:"package.json", label:"ملف package.json موجود"},
+               {t:"re", name:"package.json", re:"express", label:"package.json فيه express"},
+               {t:"re", name:"package.json", re:"ejs", label:"package.json فيه ejs"},
+               {t:"re", name:"package.json", re:"start", label:"فيه أمر start"}] } },
+
+    { n:4, title:"أول سيرفر بيشتغل", pdf:7, min:30,
+      goal:"تكتب أصغر سيرفر ممكن: صفحة واحدة بتقول إن المنصة شغالة. الهدف مش الشكل، الهدف إن الدورة كاملة تشتغل: كود، سيرفر، متصفح.",
+      steps:["اكتب server.js: const express = require('express'); const app = express();",
+             "اعمل app.get('/', ...) بيرد بنص، و app.listen(PORT) بيقعد سامع على الباب 3000.",
+             "شغّل npm start وافتح http://localhost:3000.",
+             "أي تعديل في الملف محتاج توقف السيرفر بـ Ctrl + C وتشغله تاني."],
+      tasks:["كتبت server.js فيه express و app.get و app.listen","شغّلت npm start وشفت رسالة الشغال في الطرفية","فتحت localhost:3000 وشفت صفحتك","عرفت أوقف السيرفر بـ Ctrl + C وأشغله تاني"],
+      check:{ hint:"ارفع server.js.",
+        rules:[{t:"file", name:"server.js", label:"ملف server.js موجود"},
+               {t:"re", name:"server.js", re:"express\\s*\\(", label:"فيه express()"},
+               {t:"re", name:"server.js", re:"app\\.get\\s*\\(", label:"فيه app.get"},
+               {t:"re", name:"server.js", re:"app\\.listen\\s*\\(", label:"فيه app.listen"}] } }
+    ]},
+
+  { id:"p2", label:"الجزء الثاني", title:"قاعدة البيانات", from:5, to:8, pdf:10,
+    quiz:[
+      {q:"CREATE TABLE IF NOT EXISTS معناها إيه؟", a:["بيعمل الجدول لو مش موجود، من غير ما يمسح بياناتك كل مرة","بيمسح الجدول ويعمله من جديد","بيشوف الجدول وبس"], c:0},
+      {q:"UNIQUE على عمود الإيميل معناها إيه؟", a:["قاعدة البيانات نفسها بترفض أي إيميل مكرر","الإيميل بيظهر مرة واحدة في الصفحة","الإيميل بيبقى سري"], c:0},
+      {q:"seed.js بيعمل إيه؟", a:["بيمسح البيانات ويملا المنصة ببيانات وهمية للتجربة","بينشر المنصة على الإنترنت","بيعمل نسخة احتياطية"], c:0}
+    ],
+    chapters:[
+    { n:5, title:"أول جدول في قاعدة البيانات", pdf:10, min:35,
+      goal:"تفتح قاعدة بيانات في ملف واحد اسمه data/app.db، وتعمل أول جدول فيها: جدول المستخدمين users.",
+      steps:["اكتب db.js: بتربط node:sqlite، وبتحدد مسار الملف data/app.db، وبتعمل المجلد لو مش موجود.",
+             "اعمل جدول users: الاسم، الإيميل (UNIQUE)، التليفون، كلمة السر المشفرة، الدور، تاريخ الإنشاء.",
+             "شغّل node db.js، ولازم يتكوّن ملف data/app.db من غير رسالة خطأ.",
+             "اتأكد إن الجدول موجود وفاضي بأمر عدّ بسيط بيرجع صفر."],
+      tasks:["كتبت db.js وربطته بـ node:sqlite","شغّلت node db.js من غير أخطاء","اتكوّن ملف data/app.db","أمر العدّ رجع صفر (الجدول موجود وفاضي)"],
+      check:{ hint:"ارفع db.js (وملف data/app.db لو تحب).",
+        rules:[{t:"file", name:"db.js", label:"ملف db.js موجود"},
+               {t:"re", name:"db.js", re:"DatabaseSync|node:sqlite", label:"فيه DatabaseSync من node:sqlite"},
+               {t:"re", name:"db.js", re:"CREATE TABLE IF NOT EXISTS users", label:"فيه جدول users"},
+               {t:"re", name:"db.js", re:"UNIQUE", label:"الإيميل عليه UNIQUE"}] } },
+
+    { n:6, title:"باقي الجداول: خريطة المنصة كاملة", pdf:12, min:45,
+      goal:"تضيف باقي الجداول (١١ جدول تاني)، كل جدول بيجاوب على سؤال واحد، والجداول بتتوصل ببعض بأرقام id.",
+      steps:["جداول الطلبة والباقات: packages، subscriptions.",
+             "جداول المحتوى: units، lessons، lesson_views.",
+             "جداول الامتحانات: exams، questions، attempts، answers.",
+             "جداول مساعدة: notifications للإشعارات، sessions للجلسات.",
+             "شغّل node db.js تاني، واتأكد من الطرفية إن كل الجداول موجودة."],
+      tasks:["ضفت packages و subscriptions","ضفت units و lessons و lesson_views","ضفت exams و questions و attempts و answers","ضفت notifications و sessions","شغّلت node db.js والجداول كلها اتكوّنت"],
+      check:{ hint:"ارفع db.js بعد ما تضيف الجداول.",
+        rules:[{t:"file", name:"db.js", label:"ملف db.js موجود"},
+               {t:"count", re:"CREATE TABLE IF NOT EXISTS", min:12, label:"فيه ١٢ جدول على الأقل"},
+               {t:"re", name:"db.js", re:"subscriptions", label:"فيه جدول subscriptions"},
+               {t:"re", name:"db.js", re:"attempts", label:"فيه جدول attempts"},
+               {t:"re", name:"db.js", re:"notifications", label:"فيه جدول notifications"}] } },
+
+    { n:7, title:"البيانات التجريبية", pdf:15, min:40,
+      goal:"تكتب seed.js بيملا المنصة ببيانات وهمية: مدرس، ٣ طلبة، ٣ باقات، ٣ وحدات، ٩ حصص، امتحانات وأسئلة، ودرجات قديمة.",
+      steps:["seed.js بيمسح البيانات القديمة الأول، وبعدها يملا من جديد.",
+             "ضيف المدرس teacher@example.com والطلبة، وكلمات السر 12345678.",
+             "ضيف الباقات والوحدات والحصص والامتحانات والأسئلة والدرجات.",
+             "شغّل npm run seed، وبعدها npm start وافتح المنصة."],
+      tasks:["كتبت seed.js وبيمسح القديم قبل ما يملا","ضفت مدرس وطلبة وباقات ووحدات وحصص","ضفت امتحانات وأسئلة ودرجات","شغّلت npm run seed وطلع تم","دخلت بـ teacher@example.com وكلمة السر 12345678"],
+      check:{ hint:"ارفع seed.js.",
+        rules:[{t:"file", name:"seed.js", label:"ملف seed.js موجود"},
+               {t:"re", name:"seed.js", re:"INSERT INTO", label:"فيه أوامر INSERT"},
+               {t:"re", name:"seed.js", re:"teacher@example.com", label:"فيه حساب المدرس التجريبي"}] } },
+
+    { n:8, title:"تنظيم المشروع في ملفات", pdf:16, min:45,
+      goal:"تقسّم المشروع: ملف للتشغيل، ملفات للبيانات والدخول، مجلد للصفحات، ومجلد لكل قسم من الروابط.",
+      steps:["server.js يبقى للتشغيل والربط بس.",
+             "مجلد routes: auth، student، teacher، exams، packages.",
+             "مجلد views للصفحات، ومجلد public للملفات الثابتة.",
+             "اربط كل ملف في server.js بـ app.use، واتأكد إن /teacher بتحوّل للدخول لو مش داخل."],
+      tasks:["عملت مجلد routes وفيه ملف لكل قسم","عملت مجلد views للصفحات","ربطت الملفات في server.js بـ app.use","فتحت /teacher وانا مش داخل واتحولت لصفحة الدخول"],
+      check:{ hint:"ارفع مجلد المشروع كله (أو server.js مع ملفات routes).",
+        rules:[{t:"file", name:"server.js", label:"ملف server.js موجود"},
+               {t:"re", name:"server.js", re:"app\\.use\\s*\\(", label:"فيه app.use للربط"},
+               {t:"reAny", re:"routes/|require\\('\\./routes", label:"فيه مجلد routes متوصل"}] } }
+    ]},
+
+  { id:"p3", label:"الجزء الثالث", title:"الدخول والصلاحيات", from:9, to:11, pdf:19,
+    quiz:[
+      {q:"الصلاحيات بتتنفذ فين؟", a:["في السيرفر قبل ما الصفحة تتبعت، مش بإخفاء اللينكات","في المتصفح بإخفاء الأزرار","في ملف CSS"], c:0},
+      {q:"الجلسة بتتخزن فين؟", a:["في جدول sessions في قاعدة البيانات، والمتصفح شايل كودها في كوكي","في اسم المستخدم بس","في ملف على الديسكتوب"], c:0},
+      {q:"كلمة السر بتتخزن إزاي؟", a:["مشفرة (scrypt أو bcrypt)، ومفيش أي كلمة سر بتظهر في أي صفحة","زي ما هي عشان تقدر تفتكرها","في ملف نصي جانب قاعدة البيانات"], c:0}
+    ],
+    chapters:[
+    { n:9, title:"تسجيل طالب جديد", pdf:19, min:40,
+      goal:"صفحة تسجيل بتعمل حساب جديد، بتشفر كلمة السر، وبتدي الطالب الباقة المجانية تلقائيًا.",
+      steps:["فورم /register: اسم، إيميل، تليفون، كلمة سر.",
+             "شفر كلمة السر قبل التخزين، ومتخزنهاش زي ما هي أبدًا.",
+             "اتأكد إن الإيميل مش مكرر، ورد برسالة واضحة لو موجود.",
+             "بعد التسجيل اعمله اشتراك في الباقة المجانية، وحوّله على لوحة الطالب."],
+      tasks:["عملت صفحة تسجيل بفورم كامل","كلمة السر بتتشفر قبل التخزين","الإيميل المكرر بيترفض برسالة واضحة","الطالب الجديد بياخد الباقة المجانية تلقائي","جربت تسجل وظهر في صفحة الطلبة عند المدرس"],
+      check:{ hint:"ارفع ملف التسجيل (routes/auth.js أو ملفات المشروع).",
+        rules:[{t:"reAny", re:"register", label:"فيه مسار أو صفحة تسجيل"},
+               {t:"reAny", re:"scrypt|bcrypt|password_hash", label:"فيه تشفير لكلمة السر"}] } },
+
+    { n:10, title:"تسجيل الدخول والجلسات", pdf:21, min:35,
+      goal:"المنصة تفتكر الطالب بعد ما يدخل: جلسة في قاعدة البيانات، وكودها في كوكي في المتصفح.",
+      steps:["اعمل صف في جدول sessions بعد التأكد من كلمة السر.",
+             "حدد كوكي فيها كود الجلسة.",
+             "كل طلب: اقرأ الكوكي، دوّر على الجلسة، واعرف الطالب.",
+             "الخروج بيمسح الكوكي والصف من الجدول."],
+      tasks:["ضفت جدول sessions واستخدمته","بعد الدخول بيتحدد كوكي بالجلسة","الشريط العلوي بيعرض خروج بعد الدخول","الخروج بيمسح الكوكي والجلسة","التحديث بعد الدخول مش بيرجعني زائر"],
+      check:{ hint:"ارفع ملفات الدخول والجلسات.",
+        rules:[{t:"reAny", re:"sessions", label:"فيه جدول sessions مستخدم"},
+               {t:"reAny", re:"cookie|res\\.cookie", label:"فيه كوكي للجلسة"}] } },
+
+    { n:11, title:"الصلاحيات: مين يشوف إيه", pdf:23, min:30,
+      goal:"تمنع أي طالب من صفحات المدرس، وأي زائر من لوحة الطالب. المنع في السيرفر، مش بإخفاء اللينكات.",
+      steps:["اكتب requireLogin: لو مفيش جلسة، حوّله للدخول.",
+             "اكتب requireTeacher: لو الدور مش مدرس، امنعه برسالة.",
+             "حطهم على كل مسارات الطالب والمدرس.",
+             "أي صفحة فيها بيانات طالب، السيرفر لازم يتأكد إنها بتاعته."],
+      tasks:["كتبت requireLogin و requireTeacher","حطيتهم على كل المسارات المحمية","الطالب اللي يفتح /teacher بيشوف منع واضح","الزائر اللي يفتح /student بيتحول للدخول","صفحة النتيجة بتتأكد إنها بتاعة الطالب اللي بيسأل"],
+      check:{ hint:"ارفع ملفات المسارات بعد الحماية.",
+        rules:[{t:"reAny", re:"requireLogin", label:"فيه requireLogin"},
+               {t:"reAny", re:"requireTeacher", label:"فيه requireTeacher"}] } }
+    ]},
+
+  { id:"p4", label:"الجزء الرابع", title:"صفحة الطالب", from:12, to:13, pdf:25,
+    quiz:[
+      {q:"الحصة المدفوعة بتفتح لمين؟", a:["للمشترك اللي لسه عنده رصيد حصص","لأي طالب مسجل","لأي حد عنده اللينك"], c:0},
+      {q:"أول حصة في كل وحدة؟", a:["مجانية للجميع عشان الطالب يجرب","مدفوعة زي الباقي","للمشتركين بس"], c:0},
+      {q:"حماية الفيديو اللي عملناها بتمنع إيه؟", a:["الوصول غير المصرح للصفحة، لكنها مش بتمنع تسجيل الشاشة","كل أنواع التحميل نهائيًا","نسخ رابط الصفحة"], c:0}
+    ],
+    chapters:[
+    { n:12, title:"لوحة الطالب", pdf:25, min:40,
+      goal:"صفحة واحدة بتجمع كل حاجة الطالب محتاجها: الاشتراك، الإشعارات، الوحدات وحصصها، أفضل درجة في كل امتحان، وآخر نتائجه.",
+      steps:["كارت الاشتراك: الباقة، الأيام الباقية، الحصص الباقية.",
+             "الإشعارات الجديدة.",
+             "الوحدات وحصصها، وزر امتحان لكل وحدة.",
+             "أفضل درجة في كل امتحان، وآخر النتائج تحت."],
+      tasks:["صفحة /student بتعرض كارت الاشتراك بأيامه","بتعرض الإشعارات","بتعرض الوحدات وحصصها وأزرار الامتحانات","بتعرض أفضل درجة وآخر النتائج","جربتها بحساب طالب حقيقي"],
+      check:{ hint:"ارفع ملف لوحة الطالب (routes/student.js أو views).",
+        rules:[{t:"reAny", re:"/student|student\\.ejs|student/", label:"فيه صفحة لوحة الطالب"},
+               {t:"reAny", re:"subscriptions", label:"بتقرأ الاشتراك من قاعدة البيانات"}] } },
+
+    { n:13, title:"الحصص والفيديو وقفل المحتوى", pdf:27, min:45,
+      goal:"صفحة الحصة فيها مشغّل فيديو، وقاعدة بتحدد مين يفتحها: أول حصة في كل وحدة مجانية للجميع، والباقي للمشتركين. وأول مرة يفتح حصة مدفوعة، بننقص حصة من رصيده.",
+      steps:["صفحة /lesson/:id بتعرض الفيديو والمدة.",
+             "لو الحصة مجانية، افتحها للجميع.",
+             "لو مدفوعة: لازم اشتراك شغال وعنده رصيد، ولو مفيش، اعرض صفحة (الحصة دي للمشتركين).",
+             "سجل الفتح في lesson_views، واقلل lessons_left بواحد أول مرة بس."],
+      tasks:["صفحة الحصة فيها مشغل فيديو","أول حصة في كل وحدة مفتوحة للجميع","الحصة المدفوعة بتتطلب اشتراك ورصيد","فتح الحصة المدفوعة بينقص lessons_left","جربت الفرق بين مشترك وغير مشترك"],
+      check:{ hint:"ارفع ملف الحصص.",
+        rules:[{t:"reAny", re:"lesson", label:"فيه صفحة أو مسار الحصص"},
+               {t:"reAny", re:"lessons_left", label:"فيه خصم من رصيد الحصص"},
+               {t:"reAny", re:"lesson_views|is_free", label:"فيه تسجيل للفتح أو تمييز المجاني"}] } }
+    ]},
+
+  { id:"p5", label:"الجزء الخامس", title:"الامتحانات", from:14, to:16, pdf:31,
+    quiz:[
+      {q:"عداد الامتحان بيتحسب فين؟", a:["على السيرفر من وقت البدء، والمتصفح بيعرضه بس","في المتصفح، ولو عملت تحديث يبدأ من الأول","في ورقة الطالب"], c:0},
+      {q:"التصحيح بيحصل إمتى؟", a:["لحظة التسليم، بمقارنة كل إجابة بالإجابة الصح وحفظ كل إجابة لوحدها","بعد ما المدرس يفتح الصفحة","مش بيحصل تلقائي"], c:0},
+      {q:"إعادة الامتحان بتعمل إيه؟", a:["محاولة جديدة من الأول، والمحاولات القديمة بتفضل محفوظة","بتمسح المحاولة القديمة","بتقفل الامتحان نهائي"], c:0}
+    ],
+    chapters:[
+    { n:14, title:"الامتحان والتايمر", pdf:31, min:45,
+      goal:"لما الطالب يدوس على امتحان، بتفتح له محاولة بتسجل وقت البدء، والوقت الفاضل بيتحسب على السيرفر، والمتصفح بيعرض العداد بس.",
+      steps:["دوس على امتحان: اعمل صف في attempts بحالة open ووقت البدء.",
+             "لو عنده محاولة مفتوحة، كمّلها بدل ما تعمل واحدة جديدة.",
+             "احسب الوقت الفاضل من duration_minutes، وابعته للصفحة.",
+             "العداد في المتصفح للعرض بس، والقرار عند السيرفر."],
+      tasks:["دوس على امتحان بيعمل محاولة بحالة open","الصفحة بتعرض عداد تنازلي وعدد الأسئلة","التحديث بيرجع لنفس المحاولة ونفس الوقت","لو قفلت الصفحة ورجعت، المحاولة بتكمل"],
+      check:{ hint:"ارفع ملف الامتحان.",
+        rules:[{t:"reAny", re:"attempts", label:"فيه جدول attempts مستخدم"},
+               {t:"reAny", re:"duration_minutes", label:"فيه حساب وقت الامتحان"}] } },
+
+    { n:15, title:"التصحيح التلقائي والنتيجة", pdf:34, min:40,
+      goal:"لما الطالب يسلّم، بتلف على الأسئلة وتقارن كل إجابة بالإجابة الصح، وتحسب الدرجة، وتحفظ كل إجابة لوحدها عشان تقدر تعرض مراجعة.",
+      steps:["عند التسليم: اقفل المحاولة وضع وقت التسليم.",
+             "لكل سؤال: قارن اختيار الطالب بـ correct، واحفظ صف في answers بـ is_correct.",
+             "احسب الدرجة والنسبة، واحفظهم في المحاولة.",
+             "صفحة النتيجة: الصح بإطار أخضر، والغلط بإطار أحمر ومعاه الإجابة الصح."],
+      tasks:["التسليم بيقفل المحاولة ويحسب الدرجة","كل إجابة بتتحفظ في answers بـ is_correct","صفحة النتيجة بتعرض النسبة وعدد الصح","المراجعة بتميز الصح من الغلط وبتعرض الإجابة الصح"],
+      check:{ hint:"ارفع ملف التصحيح.",
+        rules:[{t:"reAny", re:"is_correct", label:"فيه تصحيح لكل إجابة"},
+               {t:"reAny", re:"answers", label:"بيحفظ الإجابات في answers"},
+               {t:"reAny", re:"submitted", label:"بيعلّم المحاولة إنها اتسلمت"}] } },
+
+    { n:16, title:"الامتحان الشامل وإعادة المحاولة", pdf:36, min:35,
+      goal:"تضيف امتحان شامل بياخد أسئلة من كل الوحدات، وتسمح للطالب يعيد الامتحان، وكل محاولة بتتحفظ لوحدها.",
+      steps:["امتحان شامل: is_comprehensive = 1 و unit_id فاضي.",
+             "أسئلته من كل الوحدات.",
+             "إعادة المحاولة: محاولة جديدة من الأول، والقديمة بتفضل.",
+             "درجة النجاح pass_score مخزنة في جدول الامتحانات."],
+      tasks:["ضفت امتحان شامل من كل الوحدات","الطالب يقدر يعيد الامتحان من الأول","المحاولات القديمة بتفضل محفوظة","درجة النجاح بتتقري من البيانات مش مكتوبة في الكود"],
+      check:{ hint:"ارفع ملفات الامتحانات والبيانات.",
+        rules:[{t:"reAny", re:"is_comprehensive", label:"فيه امتحان شامل"},
+               {t:"reAny", re:"pass_score", label:"درجة النجاح بتتقري من البيانات"}] } }
+    ]},
+
+  { id:"p6", label:"الجزء السادس", title:"الباقات والاشتراكات", from:17, to:19, pdf:39,
+    quiz:[
+      {q:"الفرق بين الباقة والاشتراك؟", a:["الباقة عرض (اسم وسعر وحصص ومدة)، والاشتراك نسخة من العرض عند طالب بتاريخ ورصيد","مفيش فرق، نفس الحاجة باسمين","الباقة للطالب والاشتراك للمدرس"], c:0},
+      {q:"الاشتراك بيتفعّل إمتى؟", a:["بعد ما الطالب يحوّل، المدرس يراجع ويضغط تفعيل","أول ما الطالب يضغط طلب","أول ما يفتح الموقع"], c:0},
+      {q:"لو ربطت بوابة دفع بعدين، المفتاح السري يتحط فين؟", a:["في متغيرات البيئة على الاستضافة، مش في الكود ولا GitHub","في ملف index.html","في رسالة على واتساب"], c:0}
+    ],
+    chapters:[
+    { n:17, title:"الباقات والاشتراكات", pdf:39, min:40,
+      goal:"تفصل بين الباقة والاشتراك: الباقة عرض، والاشتراك نسخة من العرض عند طالب معين بتاريخ بدء ونهاية ورصيد حصص.",
+      steps:["جدول packages: الاسم، السعر، عدد الحصص، المدة بالأيام، هل مجانية.",
+             "جدول subscriptions: الطالب، الباقة، تاريخ البدء، تاريخ الانتهاء، الحصص الباقية، الحالة.",
+             "التسجيل الجديد بياخد الباقة المجانية تلقائي.",
+             "الرصيد بيقل مع كل حصة مدفوعة، ولما يخلص بتتقفل."],
+      tasks:["جداول packages و subscriptions شغالة","التسجيل بيدي الباقة المجانية تلقائي","٣ حصص مدفوعة بتصفّر الرصيد","الحصة الرابعة بتتقفل وتوديه للباقات"],
+      check:{ hint:"ارفع db.js وملف الباقات.",
+        rules:[{t:"reAny", re:"packages", label:"فيه جدول packages"},
+               {t:"reAny", re:"expires_at", label:"الاشتراك له تاريخ انتهاء"},
+               {t:"reAny", re:"lessons_left", label:"الاشتراك له رصيد حصص"}] } },
+
+    { n:18, title:"من الطلب للتفعيل", pdf:40, min:40,
+      goal:"الطالب بيطلب باقة بزر، الطلب بيوصل إشعار للمدرس، والمدرس بيفعّلها بضغطة، والطالب بيوصله إشعار بالتفعيل.",
+      steps:["زرار (اطلب تفعيل الباقة) في صفحة الباقات.",
+             "الطلب بيعمل إشعار للمدرس.",
+             "المدرس بيفعّل من صفحة الطلبة: بيختار الباقة ويضغط تفعيل.",
+             "الطالب بيوصله إشعار، والرصيد بيتغير."],
+      tasks:["الطالب بيطلب الباقة من صفحة الباقات","الطلب بيوصل إشعار للمدرس","المدرس بيفعّل من صفحة الطلبة","الطالب بيوصله إشعار والرصيد بيتغير"],
+      check:{ hint:"ارفع ملفات الباقات والتفعيل.",
+        rules:[{t:"reAny", re:"notifications", label:"فيه إشعارات"},
+               {t:"reAny", re:"activate|تفعيل", label:"فيه مسار تفعيل الاشتراك"}] } },
+
+    { n:19, title:"إزاي تستلم فلوس فعلاً", pdf:42, min:30,
+      goal:"تختار طريقة تحصيل مناسبة لمدرس في مصر، وتعرف إمتى تحتاج تربط بوابة دفع بالكود.",
+      steps:["ابدأ بالتحويل اليدوي: الطالب يحوّل على محفظتك ويبعت صورة التحويل، وإنت تفعّل بضغطة.",
+             "لما الطلبة يكتروا والمراجعة تاخد منك وقت، فكر في بوابة دفع محلية أو عالمية.",
+             "لو ربطت بوابة: المفتاح السري في متغيرات البيئة، والتفعيل بيتم من إشعار البوابة بعد التأكد من توقيعه.",
+             "كل عملية دفع تتسجل في جدول لوحدها بمبلغها وتاريخها ورقم العملية."],
+      tasks:["اخترت طريقة التحصيل (تحويل يدوي في البداية)","فهمت إن التفعيل بعد مراجعة التحويل","عرفت إن المفتاح السري في متغيرات البيئة","جربت الدورة كاملة: طلب، تحويل، تفعيل، حصة، امتحان"],
+      check:{ hint:"ارفع ملاحظاتك عن طريقة التحصيل، أو ملف فيه كود الدفع.",
+        rules:[{t:"reAny", re:"تحويل|بوابة|فودافون|انستاباي|InstaPay|Vodafone|Paymob", label:"فيه وصف لطريقة التحصيل"}] } }
+    ]},
+
+  { id:"p7", label:"الجزء السابع", title:"لوحة المدرس", from:20, to:22, pdf:44,
+    quiz:[
+      {q:"لوحة المدرس بتعرض كام رقم في الأول؟", a:["٤ أرقام: عدد الطلبة، الاشتراكات الشغالة، الامتحانات المسلّمة، متوسط الدرجات","رقم واحد بس","مفيش أرقام، صور بس"], c:0},
+      {q:"لو سبت عنوان الحصة فاضي وضغطت إضافة؟", a:["الصفحة ترجع من غير ما تحفظ حاجة، وتقولك العنوان مطلوب","الحصة بتتحفظ بعنوان فاضي","الصفحة بتقفل"], c:0},
+      {q:"الإشعارات بتتبعت لمين؟", a:["لكل الطلبة مرة واحدة، أو لطالب واحد","للمدرس بس","مش بتتبعت خالص"], c:0}
+    ],
+    chapters:[
+    { n:20, title:"لوحة المدرس والأرقام", pdf:44, min:40,
+      goal:"صفحة أولى للمدرس فيها ٤ أرقام: عدد الطلبة، الاشتراكات الشغالة، الامتحانات المسلّمة، ومتوسط الدرجات. وتحتهم طلبات التفعيل وآخر الامتحانات.",
+      steps:["٤ أرقام محسوبة من قاعدة البيانات، مش مكتوبة بخط اليد.",
+             "تحتيهم طلبات التفعيل اللي مستنية.",
+             "آخر الامتحانات اللي الطلبة سلموها.",
+             "الأرقام لازم تتغير أول ما تسجل طالب جديد."],
+      tasks:["/teacher بيعرض عدد الطلبة","بيعرض الاشتراكات الشغالة","بيعرض الامتحانات المسلّمة ومتوسط الدرجات","تحتهم طلبات التفعيل وآخر الامتحانات","سجلت طالب وعملت تحديث والأرقام زادت"],
+      check:{ hint:"ارفع ملف لوحة المدرس.",
+        rules:[{t:"reAny", re:"COUNT\\s*\\(", label:"الأرقام محسوبة بـ COUNT"},
+               {t:"reAny", re:"/teacher|teacher/", label:"فيه مسار لوحة المدرس"}] } },
+
+    { n:21, title:"رفع الحصص وإضافة الأسئلة", pdf:46, min:45,
+      goal:"فورم لإضافة حصة لوحدة (عنوان، رابط فيديو، مدة، هل هي مجانية)، وفورم لإضافة سؤال لامتحان بأربع اختيارات وإجابة صحيحة.",
+      steps:["فورم إضافة حصة: الوحدة، العنوان، رابط الفيديو، المدة، مجانية ولا لأ.",
+             "فورم إضافة سؤال: الامتحان، نص السؤال، a و b و c و d، والإجابة الصح.",
+             "أي حقل أساسي فاضي: ارجع الصفحة برسالة، ومتحفظش.",
+             "بعد الإضافة، الحصة تظهر آخر الوحدة والسؤال آخر الامتحان."],
+      tasks:["فورم إضافة حصة بكل الحقول","فورم إضافة سؤال بـ٤ اختيارات وإجابة صح","الحصة بتظهر آخر الوحدة عند الطالب","السؤال بيزيد في الامتحان","العنوان الفاضي مش بيتحفظ"],
+      check:{ hint:"ارفع ملفات إضافة الحصص والأسئلة.",
+        rules:[{t:"reAny", re:"INSERT INTO lessons|lessons\\s*\\(", label:"فيه إضافة حصص"},
+               {t:"reAny", re:"INSERT INTO questions|questions\\s*\\(", label:"فيه إضافة أسئلة"},
+               {t:"reAny", re:"correct", label:"السؤال له إجابة صح محددة"}] } },
+
+    { n:22, title:"الدرجات والإشعارات", pdf:48, min:40,
+      goal:"صفحة درجات فيها كل المحاولات (الطالب، الامتحان، الدرجة، النسبة، التاريخ)، وزرار إرسال إشعار لكل الطلبة أو لطالب واحد.",
+      steps:["صفحة درجات: كل المحاولات المسلّمة بالترتيب.",
+             "زرار (إشعار لكل الطلبة).",
+             "زرار إشعار لطالب واحد.",
+             "زر (التفاصيل) يفتح صفحة النتيجة كاملة."],
+      tasks:["صفحة درجات فيها كل المحاولات","زرار إشعار لكل الطلبة","زرار إشعار لطالب واحد","الإشعار بيظهر في لوحة الطالب","زر التفاصيل بيفتح النتيجة"],
+      check:{ hint:"ارفع ملف الدرجات والإشعارات.",
+        rules:[{t:"reAny", re:"attempts", label:"بيقرأ المحاولات"},
+               {t:"reAny", re:"INSERT INTO notifications", label:"بيبعت إشعارات"}] } }
+    ]},
+
+  { id:"p8", label:"الجزء الثامن", title:"النشر والحماية", from:23, to:25, pdf:50,
+    quiz:[
+      {q:"أهم تحذير في النشر؟", a:["لازم قرص ثابت مربوط بمجلد data، وإلا قاعدة البيانات تتمسح مع كل نشر","لازم تشتري دومين غالي","لازم تشغّل المنصة على http"], c:0},
+      {q:"النسخة الاحتياطية بتعتبر سليمة إمتى؟", a:["لما تجرب ترجعها وتلاقي البيانات رجعت","لما الملف يتعمل، وخلاص","لما حجمه يبقى كبير"], c:0},
+      {q:"الموقع لازم يفتح على إيه؟", a:["https","http","مش مهم"], c:0}
+    ],
+    chapters:[
+    { n:23, title:"النشر على الإنترنت", pdf:50, min:60,
+      goal:"تنشر المنصة على الإنترنت بحيث تفتح من الموبايل، ومعاها قرص ثابت يحفظ قاعدة البيانات.",
+      steps:["ارفع المشروع على استضافة بتشغّل Node (زي Render أو Railway).",
+             "التشغيل: npm start، والمتغير PORT جاي من الاستضافة.",
+             "ركّب قرص ثابت (Volume) مربوط بمجلد data، قبل ما تدخل طلبة حقيقيين.",
+             "افتح الرابط من الموبايل على شبكة الموبايل مش الواي فاي بس."],
+      tasks:["رفعت المشروع على استضافة","ركبت قرص ثابت على مجلد data","المنصة فتحت من الموبايل","سجلت طالب وبعد إعادة النشر لقيته موجود","جربت امتحان كامل من الموبايل"],
+      check:{ hint:"ارفع ملف نصي فيه لينك المنصة اللي نشرتها.",
+        rules:[{t:"reAny", re:"https://", label:"فيه لينك المنصة المنشورة"}] } },
+
+    { n:24, title:"النسخ الاحتياطي", pdf:51, min:35,
+      goal:"تعمل نسخة من قاعدة البيانات كل يوم، وتحفظها في مكان تاني، وتتأكد إنك تعرف ترجّعها.",
+      steps:["backup.js بينسخ data/app.db لمجلد backups باسم فيه التاريخ.",
+             "شغّله كل يوم (مهمة مجدولة أو يدوي في الأول).",
+             "خزّن النسخ في مكان تاني، مش على نفس السيرفر بس.",
+             "جرب الاسترجاع مرة واحدة على الأقل."],
+      tasks:["كتبت backup.js بينسخ القاعدة","النسخة باسم فيه التاريخ","خزنت النسخ في مكان تاني","جربت الاسترجاع والبيانات رجعت"],
+      check:{ hint:"ارفع backup.js.",
+        rules:[{t:"reAny", re:"copyFile|backup|cp\\s", label:"فيه نسخ لملف قاعدة البيانات"}] } },
+
+    { n:25, title:"الحماية", pdf:53, min:40,
+      goal:"تراجع أهم ٨ حاجات تحمي المنصة وبيانات الطلبة، بالترتيب من الأهم.",
+      steps:["كلمات السر متشفرة، ومفيش كلمة سر بتظهر في أي صفحة.",
+             "كل صفحة فيها بيانات محمية بـ requireLogin أو requireTeacher، والتحقق في السيرفر.",
+             "صفحة النتيجة بتتأكد إنها بتاعة الطالب اللي بيسأل.",
+             "المفاتيح في .env أو متغيرات الاستضافة، ومش على GitHub.",
+             "الاستضافة بتديك https تلقائي، متشغّلش المنصة على http."],
+      tasks:["كلمات السر مشفرة ومفيش كلمة سر في أي صفحة","كل صفحة محمية بـ requireLogin أو requireTeacher","صفحة النتيجة بتتأكد إنها بتاعة الطالب","المفاتيح في .env مش في GitHub","الموقع بيفتح https","جربت /teacher بحساب طالب واتمنعت"],
+      check:{ hint:"ارفع ملفات المشروع النهائية.",
+        rules:[{t:"reAny", re:"scrypt|bcrypt", label:"فيه تشفير لكلمات السر"},
+               {t:"reAny", re:"requireLogin|requireTeacher", label:"فيه حماية على الصفحات"}] } }
+    ]},
+
+  { id:"p9", label:"الجزء التاسع", title:"بعد ما تخلص", from:26, to:26, pdf:56,
+    quiz:[
+      {q:"إيه اللي محتاج مبرمج بعد كده؟", a:["بوابة دفع، تطبيق موبايل، وفيديو محمي بروابط مؤقتة","تغيير الأسعار","تغيير النصوص والألوان"], c:0},
+      {q:"قبل ما تعلن عن المنصة؟", a:["تغيّر كلمة سر المدرس، تشيل البيانات الوهمية، وتتأكد إن النسخ الاحتياطي شغال","تغير لون الموقع","تزود أسعار الباقات"], c:0},
+      {q:"تغيير الأسعار بيتعمل فين؟", a:["من بيانات الباقات في قاعدة البيانات، من غير كود","من ملف CSS","من إعدادات المتصفح"], c:0}
+    ],
+    chapters:[
+    { n:26, title:"تغيّره بنفسك، وتحتاج مبرمج", pdf:56, min:25,
+      goal:"تعرف إيه اللي تقدر تغيّره لوحدك من غير كود، وإيه اللي محتاج مبرمج، وتجهّز المنصة للإطلاق.",
+      steps:["تغيّره بنفسك: الاسم، الألوان، النصوص، الأسعار، الباقات، الحصص والأسئلة، الإشعارات.",
+             "محتاج مبرمج: بوابة دفع أونلاين، تطبيق موبايل، فيديو محمي بروابط مؤقتة، تحويل لـ Postgres لو الطلبة كتار.",
+             "قبل الإطلاق: غيّر كلمة سر المدرس، شيل بيانات الطلبة الوهمية، وتأكد إن النسخ الاحتياطي شغال."],
+      tasks:["غيّرت اسم المنصة والألوان والنصوص","غيّرت الأسعار والباقات من البيانات","شلت بيانات الطلبة الوهمية","غيّرت كلمة سر المدرس التجريبية","عرفت الحاجات اللي محتاجة مبرمج"],
+      check:{ hint:"ارفع ملاحظاتك عن التغييرات اللي عملتها وخطة الإطلاق.",
+        rules:[{t:"any", label:"فيه ملف مرفوع"}] } }
+    ]}
+  ]
+};
+</script>
+
+<script>
+(function(){
+"use strict";
+var KEY="kody-learn-v1";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function pad(n){return n<10?"0"+n:""+n;}
+function dayKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+var S=(function(){
+  try{
+    var o=JSON.parse(localStorage.getItem(KEY)||"{}");
+    o.tasks=o.tasks||{}; o.checks=o.checks||{}; o.quizzes=o.quizzes||{}; o.days=o.days||[];
+    return o;
+  }catch(e){ return {tasks:{},checks:{},quizzes:{},days:[]}; }
+})();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+(function(){ var t=dayKey(new Date()); if(S.days.indexOf(t)<0){ S.days.push(t); if(S.days.length>400)S.days=S.days.slice(-400); save(); } })();
+
+var ALL=[];
+DATA.parts.forEach(function(p){ p.chapters.forEach(function(c){ c.part=p; ALL.push(c); }); });
+
+function chDone(c){ return c.tasks.every(function(t,i){ return !!S.tasks[c.n+":"+i]; }); }
+function counts(){
+  var d=0,t=0;
+  ALL.forEach(function(c){ c.tasks.forEach(function(x,i){ t++; if(S.tasks[c.n+":"+i]) d++; }); });
+  return {d:d,t:t};
+}
+function pct(){ var k=counts(); return k.t?Math.round(k.d/k.t*100):0; }
+function nextCh(){ for(var i=0;i<ALL.length;i++){ if(!chDone(ALL[i])) return ALL[i]; } return null; }
+function streak(){
+  var set={}; S.days.forEach(function(d){ set[d]=1; });
+  var d=new Date(); var n=0;
+  if(!set[dayKey(d)]) d.setDate(d.getDate()-1);
+  while(set[dayKey(d)]){ n++; d.setDate(d.getDate()-1); if(n>400)break; }
+  return n;
+}
+function minutesLeft(){
+  var m=0; ALL.forEach(function(c){ if(!chDone(c)) m+=c.min||30; });
+  return m;
+}
+
+/* ---------- build ---------- */
+var TEXTRE=/\.(js|mjs|cjs|jsx|ts|json|ejs|html|htm|css|scss|sql|md|txt|env|yml|yaml|sh|xml|vue)$/i;
+
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+
+function chEl(c){
+  var card=el("article","ch"+(chDone(c)?" done":""));
+  card.id="ch-"+c.n;
+  card.dataset.n=c.n;
+  var pdfUrl=DATA.pdf+"#page="+c.pdf;
+  var head=el("div","ch-head");
+  head.appendChild(el("div","ch-num",String(c.n)));
+  var t=el("div","ch-title");
+  t.appendChild(el("h3",null,c.title));
+  var meta=el("div","ch-meta");
+  meta.innerHTML='<span>⏱ '+c.min+' دقيقة</span><span class="dot">·</span><a href="'+pdfUrl+'" target="_blank" rel="noopener">صفحة '+c.pdf+' في الـPDF</a><span class="dot">·</span><span class="chip js-st">'+(chDone(c)?"خلص":"لسه")+'</span>';
+  t.appendChild(meta);
+  head.appendChild(t);
+  card.appendChild(head);
+
+  card.appendChild(el("div","goal","<b>الهدف:</b> "+c.goal));
+
+  card.appendChild(el("h4","sec","الخطوات"));
+  var ol=el("ol","steps");
+  c.steps.forEach(function(s){ ol.appendChild(el("li",null,s)); });
+  card.appendChild(ol);
+
+  card.appendChild(el("h4","sec","تاسكات تأشّر عليها"));
+  var ul=el("ul","tasks");
+  c.tasks.forEach(function(txt,i){
+    var li=el("li"+(S.tasks[c.n+":"+i]?" on":""));
+    var inp=document.createElement("input");
+    inp.type="checkbox"; inp.checked=!!S.tasks[c.n+":"+i];
+    inp.setAttribute("aria-label",txt);
+    inp.addEventListener("change",function(){
+      if(inp.checked) S.tasks[c.n+":"+i]=true; else delete S.tasks[c.n+":"+i];
+      save(); li.classList.toggle("on",inp.checked);
+      card.classList.toggle("done",chDone(c));
+      var st=card.querySelector(".js-st"); if(st) st.textContent=chDone(c)?"خلص":"لسه";
+      paint();
+    });
+    li.appendChild(inp);
+    li.appendChild(el("span",null,txt));
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+
+  card.appendChild(el("h4","sec","ارفع شغلك واتفحص"));
+  var box=el("div","dropbox");
+  box.appendChild(el("p",null,c.check.hint||"ارفع الملفات اللي عملتها في الفصل ده."));
+  var pick=el("div","pick");
+  var bFiles=el("button","btn ghost sm","اختار ملفات"); bFiles.type="button";
+  var bDir=el("button","btn ghost sm","اختار مجلد المشروع"); bDir.type="button";
+  pick.appendChild(bFiles); pick.appendChild(bDir);
+  box.appendChild(pick);
+  var inFiles=document.createElement("input"); inFiles.type="file"; inFiles.multiple=true;
+  var inDir=document.createElement("input"); inDir.type="file"; inDir.multiple=true;
+  inDir.setAttribute("webkitdirectory",""); inDir.setAttribute("directory","");
+  box.appendChild(inFiles); box.appendChild(inDir);
+  var res=el("div","res");
+  var prev=S.checks[c.n];
+  if(prev){ res.appendChild(resultBox(prev.ok,prev.missing||[],prev.count||0,c)); }
+  box.appendChild(res);
+  card.appendChild(box);
+
+  bFiles.addEventListener("click",function(){ inFiles.click(); });
+  bDir.addEventListener("click",function(){ inDir.click(); });
+  [inFiles,inDir].forEach(function(inp){
+    inp.addEventListener("change",function(){
+      var list=inp.files; if(!list||!list.length) return;
+      box.classList.add("hot");
+      res.innerHTML='<div class="box ok">بقرأ الملفات وبفحص…</div>';
+      runCheck(c,list).then(function(out){
+        box.classList.remove("hot");
+        res.innerHTML="";
+        res.appendChild(resultBox(out.ok,out.fails,out.count,c));
+        S.checks[c.n]={ok:out.ok,at:new Date().toISOString(),missing:out.fails,count:out.count};
+        save(); paint();
+      }).catch(function(e){
+        box.classList.remove("hot");
+        res.innerHTML='<div class="box no">حصلت مشكلة وأنا بقرأ الملفات. جرب ترفعهم تاني.</div>';
+      });
+      inp.value="";
+    });
+  });
+
+  return card;
+}
+
+function resultBox(ok,fails,count,c){
+  var d=el("div","box "+(ok?"ok":"no"));
+  if(ok){
+    d.innerHTML="<b>تمام، كل حاجة موجودة.</b> "+count+" ملف اتقرأوا، والفحص طابق اللي الفصل بيطلبه.";
+  }else{
+    d.innerHTML="<b>ناقص:</b>";
+    var ul=el("ul");
+    fails.forEach(function(f){ ul.appendChild(el("li",null,f)); });
+    d.appendChild(ul);
+    d.appendChild(el("div","hint","راجع الفصل تاني، وبعد ما تصلّح ارفع الملفات من جديد. راجع صفحة "+c.pdf+" في الـPDF لو محتاج تفاصيل."));
+  }
+  return d;
+}
+
+function readFile(f){
+  return new Promise(function(res){
+    var base=(f.name||"").toLowerCase();
+    var rel=((f.webkitRelativePath||f.name)||"").toLowerCase();
+    var rec={base:base,rel:rel,text:null,size:f.size||0};
+    if((TEXTRE.test(base)||base===".env"||base===".gitignore") && rec.size<3000000 && f.text){
+      f.text().then(function(t){ rec.text=t; res(rec); }).catch(function(){ res(rec); });
+    }else{ res(rec); }
+  });
+}
+function runCheck(c,fileList){
+  var arr=Array.prototype.slice.call(fileList).slice(0,400);
+  return Promise.all(arr.map(readFile)).then(function(files){
+    var fails=[], rules=c.check.rules||[];
+    rules.forEach(function(r){
+      var pass=false;
+      if(r.t==="any"){ pass=files.length>0; }
+      if(r.t==="file"){ pass=files.some(function(f){ return f.base.indexOf(String(r.name).toLowerCase())>=0; }); }
+      if(r.t==="re"){
+        pass=files.some(function(f){
+          return f.text && f.base.indexOf(String(r.name).toLowerCase())>=0 && new RegExp(r.re,"i").test(f.text);
+        });
+      }
+      if(r.t==="reAny"){
+        pass=files.some(function(f){ return f.text && new RegExp(r.re,"i").test(f.text); });
+      }
+      if(r.t==="count"){
+        var n=0;
+        files.forEach(function(f){ if(f.text){ var m=f.text.match(new RegExp(r.re,"gi")); if(m) n+=m.length; } });
+        pass=n>=(r.min||1);
+      }
+      if(!pass) fails.push(r.label);
+    });
+    return {ok:fails.length===0, fails:fails, count:files.length};
+  });
+}
+
+function quizEl(p){
+  var wrap=el("div","quiz");
+  wrap.id="quiz-"+p.id;
+  var need=Math.ceil(p.quiz.length*0.7);
+  wrap.appendChild(el("h3",null,"امتحان سريع: "+p.title));
+  wrap.appendChild(el("p","qsub",p.quiz.length+" أسئلة · تجاوب "+need+" صح على الأقل"));
+  var inputs=[];
+  p.quiz.forEach(function(q,qi){
+    var box=el("div","q");
+    box.appendChild(el("p","qt",(qi+1)+". "+q.q));
+    q.a.forEach(function(ans,ai){
+      var lab=document.createElement("label");
+      var inp=document.createElement("input");
+      inp.type="radio"; inp.name="q-"+p.id+"-"+qi; inp.value=ai;
+      inputs.push({q:qi,inp:inp,lab:lab});
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(ans));
+      box.appendChild(lab);
+    });
+    wrap.appendChild(box);
+  });
+  var btn=el("button","btn gold sm","صحّح الامتحان"); btn.type="button";
+  var out=el("div","qres");
+  wrap.appendChild(btn); wrap.appendChild(out);
+  var prev=S.quizzes[p.id];
+  if(prev){ out.className="qres "+(prev.score>=need?"g":"r"); out.textContent="آخر محاولة: "+prev.score+" من "+prev.total; }
+  btn.addEventListener("click",function(){
+    var score=0;
+    inputs.forEach(function(o){
+      var q=p.quiz[o.q];
+      var chosen=wrap.querySelector('input[name="q-'+p.id+'-'+o.q+'"]:checked');
+      o.lab.classList.remove("ok","bad");
+      if(o.inp.value==String(q.c)) o.lab.classList.add("ok");
+      if(chosen && chosen.value===o.inp.value && o.inp.value!==String(q.c)) o.lab.classList.add("bad");
+      if(chosen && chosen===o.inp && o.inp.value===String(q.c)) score++;
+    });
+    var ok=score>=need;
+    out.className="qres "+(ok?"g":"r");
+    out.textContent=ok? ("تمام، "+score+" من "+p.quiz.length+" صح. عدّيت.") : (score+" من "+p.quiz.length+". محتاج "+need+" صح، راجع الفصل وجرب تاني.");
+    S.quizzes[p.id]={score:score,total:p.quiz.length,at:new Date().toISOString()};
+    save(); paint();
+  });
+  return wrap;
+}
+
+function render(){
+  var host=$("#parts");
+  host.innerHTML="";
+  DATA.parts.forEach(function(p,pi){
+    var sec=el("section","part");
+    sec.id="part-"+p.id; sec.dataset.open="1";
+    var done=p.chapters.filter(chDone).length;
+    var head=el("button","part-head");
+    head.type="button"; head.setAttribute("aria-expanded","true");
+    head.innerHTML='<span class="num">'+(pi+1)+'</span><span class="tt"><b>'+p.label+': '+p.title+'</b><span>الفصول '+p.from+' إلى '+p.to+' · خلص '+done+' من '+p.chapters.length+'</span></span><span class="chev">▾</span>';
+    head.addEventListener("click",function(){
+      var open=sec.dataset.open==="1";
+      sec.dataset.open=open?"0":"1";
+      head.setAttribute("aria-expanded",open?"false":"true");
+    });
+    sec.appendChild(head);
+    var body=el("div","part-body");
+    p.chapters.forEach(function(c){ body.appendChild(chEl(c)); });
+    body.appendChild(quizEl(p));
+    sec.appendChild(body);
+    host.appendChild(sec);
+  });
+}
+
+/* ---------- paint summary ---------- */
+function paint(){
+  var k=counts(), P=pct(), doneCh=ALL.filter(chDone).length, st=streak();
+  $("#sPct").textContent=P+"%";
+  $("#sCh").textContent=doneCh+" / "+ALL.length;
+  $("#sStreak").textContent=st;
+  $("#bar").style.width=P+"%";
+  $("#pctTxt").textContent=P+"%";
+  var n=nextCh();
+  if(n){
+    $("#nextT").textContent="الفصل "+n.n+": "+n.title;
+    $("#nextM").textContent=n.part.title+" · حوالي "+n.min+" دقيقة · باقي لك "+minutesLeft()+" دقيقة لو كمّلت كل حاجة";
+    $("#goNext").textContent="افتح الفصل "+n.n;
+    $("#pdfNext").href=DATA.pdf+"#page="+n.pdf;
+    $("#pdfNext").classList.remove("hidden");
+    $("#goNext").dataset.n=n.n;
+  }else{
+    $("#nextT").textContent="خلصت الـ26 فصل. جرب تنشر المنصة وتجربها من الموبايل.";
+    $("#nextM").textContent="راجع امتحانات الأجزاء، وتأكد إن كل ملف اتفحص.";
+    $("#goNext").textContent="ارجع لأول فصل";
+    $("#goNext").dataset.n="1";
+    $("#pdfNext").classList.add("hidden");
+  }
+  $$(".part-head").forEach(function(h,i){
+    var p=DATA.parts[i]; if(!p) return;
+    var d=p.chapters.filter(chDone).length;
+    var sp=h.querySelector(".tt span");
+    if(sp) sp.textContent="الفصول "+p.from+" إلى "+p.to+" · خلص "+d+" من "+p.chapters.length;
+  });
+}
+
+function goChapter(n){
+  var card=$("#ch-"+n);
+  if(!card) return;
+  var part=card.closest(".part");
+  if(part && part.dataset.open==="0"){ part.dataset.open="1"; }
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  card.style.transition="box-shadow .4s";
+  card.style.boxShadow="0 0 0 3px rgba(18,115,212,.45)";
+  setTimeout(function(){ card.style.boxShadow=""; },1600);
+}
+function toast(msg){
+  var t=el("div",null,msg);
+  t.style.cssText="position:fixed;inset-inline:16px;bottom:76px;z-index:60;background:#0c2c60;color:#fff;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)";
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); },3200);
+}
+
+/* ---------- wiring ---------- */
+$("#goNext").addEventListener("click",function(){ goChapter(this.dataset.n||"1"); });
+$("#resumeBtn").addEventListener("click",function(){
+  var n=nextCh();
+  if(n){ goChapter(n.n); }
+  else{ toast("خلصت كل الفصول. ارجع لأي فصل تراجعه."); }
+});
+$$(".bnav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$(".bnav button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    var g=b.dataset.go;
+    if(g==="top"){ window.scrollTo({top:0,behavior:"smooth"}); }
+    if(g==="next"){ var n=nextCh(); if(n){ goChapter(n.n); } else { toast("مفيش فصول باقية. تمام."); } }
+    if(g==="prog"){
+      var k=counts();
+      toast("خلصت "+k.d+" تاسك من "+k.t+" · "+pct()+"% · "+streak()+" يوم متواصل");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  });
+});
+var q=$("#q");
+q.addEventListener("input",function(){
+  var v=q.value.trim().toLowerCase();
+  $$(".part").forEach(function(sec){
+    var any=false;
+    $$(".ch",sec).forEach(function(card){
+      var n=card.dataset.n;
+      var c=ALL.filter(function(x){ return String(x.n)===n; })[0];
+      var hay=(c.title+" "+c.goal+" "+c.steps.join(" ")+" "+c.tasks.join(" ")).toLowerCase();
+      var show=!v||hay.indexOf(v)>=0;
+      card.classList.toggle("hidden",!show);
+      if(show) any=true;
+    });
+    var quiz=sec.querySelector(".quiz");
+    if(quiz) quiz.classList.toggle("hidden",!!v);
+    sec.classList.toggle("hidden",!any);
+    if(v && any) sec.dataset.open="1";
+  });
+});
+
+render(); paint();
+})();
+</script>
+</body>
+</html>
